@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FinWise Ultimate</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div class="loginPage" id="loginPage">
+
+    <div class="login-left">
+        <h1>FinWise</h1>
+    </div>
+
+    <div class="login-box">
+        <h2>Login</h2>
+
+        <input id="user" placeholder="Enter Username">
+        <input id="pass" type="password" placeholder="Enter Password">
+
+        <button class="login-btn" onclick="login()">Login</button>
+
+        <!-- SIGNUP BUTTON -->
+        <button class="login-btn" style="background:#444;margin-top:10px;" onclick="signup()">
+            Signup
+        </button>
+    </div>
+
+</div>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar" id="sidebar" style="display:none;">
+    <h2 style="color:#00b386">FinWise</h2>
+    <ul>
+        <li onclick="showPage('dashboard')">Dashboard</li>
+        <li onclick="showPage('market')">Stock Market</li>
+        <li onclick="showPage('portfolio')">Portfolio</li>
+        <li onclick="showPage('ai')">AI Advisor</li>
+        <li onclick="logout()" style="color:red;">Logout</li>
+    </ul>
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main" id="main" style="display:none;">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page active">
+        <h1>Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="d-card">
+                <h4>Total Balance</h4>
+                <h2>$12,430</h2>
+            </div>
+
+            <div class="d-card">
+                <h4>Total Profit</h4>
+                <h2 style="color:#00b386">+$3,230</h2>
+            </div>
+        </div>
+
+        <canvas id="chart"></canvas>
+    </div>
+
+    <!-- MARKET -->
+    <div id="market" class="page">
+        <h1>Stock Market</h1>
+        <table id="stockTable"></table>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div id="portfolio" class="page">
+        <h1>Your Portfolio</h1>
+        <table id="portfolioTable"></table>
+    </div>
+
+    <!-- AI -->
+    <div id="ai" class="page">
+        <h1>AI Investment Advisor</h1>
+
+        <div class="d-card">
+            <select id="risk">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <input id="amount" placeholder="Investment ₹">
+            <input id="years" placeholder="Years">
+
+            <button class="buy" onclick="recommend()">Recommend</button>
+        </div>
+
+        <div id="aiResult" class="ai-grid"></div>
+
+        <div class="d-card">
+            <h3>Real Mutual Fund API</h3>
+            <button class="buy" onclick="loadFunds()">Load Real Fund</button>
+        </div>
+
+        <div class="d-card">
+            <h3>AI Chatbot</h3>
+            <input id="chatInput" placeholder="Ask about investing">
+            <button class="buy" onclick="chat()">Ask</button>
+            <div id="chatBox"></div>
+        </div>
+
+        <div class="d-card">
+            <h3>SIP Calculator</h3>
+            <input id="sipAmt" placeholder="Monthly ₹">
+            <input id="sipYears" placeholder="Years">
+            <input id="sipRate" placeholder="Return %">
+            <button class="buy" onclick="calcSIP()">Calculate</button>
+            <h3 id="sipResult"></h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
